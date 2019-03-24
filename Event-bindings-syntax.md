@@ -30,3 +30,46 @@ However, the general syntax of event to method binding is:
 * **ParameterPath** (optional) The object that will be passed to the underlaying method as parameter. If you did not specify, the binding will use an overload of the method that takes no parameters, and if could not find it, it will through an exception. However, this path follow the syntax of what we called _**Object Path**_ and it will be explained later in this page.
 
 # Object Path:
+Both method source object and parameter use what we call 'Object Path' which could be:
+1. **Empty string:** in this case the method source will be data context and the parameter will be ignored (parameterless method):
+```XAML
+<Button tools:Events.Bindings="Accept"/>
+<!-- When click is raised this will call `Accept` method in the data context of Button. -->
+```
+2. **UI element:** Starts with `$` followed by element name. You can also use properties in same way of your code like:
+```XAML
+<Button tools:Events.Bindings="$root.DataContext.UpdateName($txtName.Text)"/>
+<!-- When click is raised, this will call the method UpdateName in the data context of UI element named 'root',
+and passes the text property of UI element named 'txtName' as parameter. -->
+```
+3. **UI resource:** Starts with `#`followed by resource key. You can also use properties in same way of your code like:
+```XAML
+<Button tools:Events.Bindings="#PersonsList.SelectedPerson.Delete"/>
+<!-- When click is raised, this will call the method Delete (takes no parameter) in the 
+SelectedPerson property of UI resource named 'PersonsList'. -->
+```
+4. **Keywords:** Starts with `@`. Currently we have the following keywords:
+* _@this:_ Will use the object that you used the attached property:
+```XAML
+<TextBox tools:Events.Bindings="LostFocus=ValidateName(@this.Text)"/>
+<!-- When text box lost focus, it will call the method ValidateName of the data context and pass the 
+value of Text property of this text box. -->
+```
+* _@context_ or _@datacontext_ or _@bindingcontext_: Will use the data context of the object that you used the attached property:
+```XAML
+<TextBox tools:Events.Bindings="LostFocus=ValidateName(@context.Person)"/>
+<!-- When text box lost focus, it will call the method ValidateName of the data context and pass the 
+value of Person property of this text box data context. -->
+```
+* _@sender:_ Will use the sender argument of the event:
+```XAML
+<TextBox tools:Events.Bindings="LostFocus=ValidateName(@sender.Text)"/>
+<!-- When text box lost focus, it will call the method ValidateName of the data context and pass the 
+value of Text property of the sender argument of the event handler. -->
+```
+* _@args:_ Will use the EventArgs argument of the event:
+```XAML
+<TextBox tools:Events.Bindings="LostFocus=ValidateName(@args)"/>
+<!-- When text box lost focus, it will call the method ValidateName of the data context and pass the 
+EventArgs argument (e) of the event handler. -->
+```
