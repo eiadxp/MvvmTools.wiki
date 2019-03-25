@@ -18,6 +18,10 @@ private void TextBox_GotFocus(object sender, EventArgs e)
     ((sender as TextBox).FindName("root").DataContext as YourViewModel).ClearValue((sender as TextBox).DataContext as Person);
 }
 ```
+You can also bind multiple events by separating their text with `,` like:
+```XAML
+<TextBox tools.Events.Bindings="GotFocus=ClearValue,LostFocus=ValidateEmail($this.Text)"/>
+```
 
 However, the general syntax of event to method binding is:
 ```XAML
@@ -73,3 +77,4 @@ value of Text property of the sender argument of the event handler. -->
 <!-- When text box lost focus, it will call the method ValidateName of the data context and pass the 
 EventArgs argument (e) of the event handler. -->
 ```
+5. **Auto detect:** To get rid of the need to memorize all the previous signs `@ # $`, we introduced an auto detect sign `!`. When you use it, the binder will search for a keyword after it, if it did not match it will search for an UI element with that name, and if it did not find a match, it will search for a resource with that key.
