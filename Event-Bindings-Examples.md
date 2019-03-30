@@ -1,0 +1,58 @@
+In this examples we will introduce the XAML example followed by the equivalent code in C#. The code is written for WPF platforms but it should be the same for the remaining platforms.
+Please remember:
+* UI elements names start with `$` or `!`.
+* UI resources keys start with `#` or `!`.
+* Keywords start with `@` or `!`.
+* The symbol `!` will search for keyword, then UI element, then UI resource.
+* Multiple events definitions are separated by `,`.
+
+***
+1. Simple event binding to a method that has no parameters:
+```XAML
+<Button tools.Events.Bindings="Cancel"/>
+```
+Or:
+```XAML
+<Button tools.Events.Bindings="Cancel()"/>
+```
+```C#
+Private void Button_Click(object sender, EventArgs e)
+{
+    (Button.DataContext as ViewModel).Cancel();
+}
+```
+***
+2. 
+```XAML
+<TextBox tools.Events.Bindings="LostFocus=ValidateName(!this.Text)"/>
+```
+Or:
+```XAML
+<TextBox tools.Events.Bindings="LostFocus=ValidateName(@this.Text)"/>
+```
+```C#
+Private void TextBox_LostFocus(object sender, EventArgs e)
+{
+    var textBox = sender as TextBox;
+    (textBox.DataContext as ViewModel).ValidateName(textBox.Text);
+}
+```
+***
+3.
+```XAML
+<TextBox tools.Events.Bindings="LostFocus=$root.DataContext.ValidateName(!this.Text),GotFocus=!root.DataContext.Clear(@sender)"/>
+```
+```C#
+Private void TextBox_LostFocus(object sender, EventArgs e)
+{
+    var textBox = sender as TextBox;
+    var root = textBox.GetName("root");
+    (root.DataContext as ViewModel).ValidateName(textBox.Text);
+}
+Private void TextBox_GotFocus(object sender, EventArgs e)
+{
+    var textBox = sender as TextBox;
+    var root = textBox.GetName("root");
+    (root.DataContext as ViewModel).Clear(sender);
+}
+```
