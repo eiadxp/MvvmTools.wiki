@@ -18,6 +18,23 @@ private void TextBox_GotFocus(object sender, EventArgs e)
     ((sender as TextBox).FindName("root").DataContext as YourViewModel).ClearValue((sender as TextBox).DataContext as Person);
 }
 ```
+Starting from version 1.1.0 you can bind event to command also in the very same way you do with methods:
+```XAML
+<TextBox tools:Events.Bindings="GotFocus=ClearValueCommand(context)"/>
+<!-- When the text box got focus, it will call Execute method of command ClearValueCommand
+from the data context of UI element named 'root' and pass the data context of this text box 
+as parameter to that method -->
+```
+Please note that `CanExecute` method from the command will be called first and if it returned true, the method `Execute` will be called, otherwise no more calles will be made.
+The previous example can be translated into the following complex C# code:
+```C#
+private void TextBox_GotFocus(object sender, EventArgs e)
+{
+    var textBox = sender as TextBox;
+    var command = (textBox.DataContext as YourViewModel).ClearValueCommand;
+    if(command.CanExecute(textbox.DataContext)) command.Execute(textBox.DataContext);
+}
+```
 You can also bind multiple events by separating their text with `,` like:
 ```XAML
 <TextBox tools.Events.Bindings="GotFocus=ClearValue,LostFocus=ValidateEmail($this.Text)"/>
@@ -29,8 +46,8 @@ However, the general syntax of event to method binding is:
 ```
 * **event:** (optional) The event that will be used to call underlaying method. if you did not specify the event, the binding will search for the default event using attribute `DefaultEvent` on the object which to used the attached property on (Button in our example of syntax).
 * **methodSourcePath:** (optional) The object that contains the underlaying method. If you did not specify, the binding will use the data context (binding context in Xamarin Forms) of the object which to used the attached property on (Button in our example of syntax). However, this path follow the syntax of what we called _**Object Path**_ and it will be explained later in this page.
-* **MethodName:** (required) The name of the method to be called. This is the only required part of the syntax!!
-* **ParameterType** (optional) The type of parameter that underlaying method use. the binding will use this type to find the right overload of the method that accept parameter of that type (or assignable from), however id it did not find it will search for an overload that takes parameter of type `Object`, and if it did not find one it will through an exception. If you did not specify the parameter type, the binding will use `Object` as parameter type.
+* **MethodName:** (required) The name of the method to be called. This is the only required part of the syntax!! This also can be a name to property of commands (implement ICommand interface), in this case, the `CanExecute` method will be called first, and if it returned `true`, the method `Execute` will be called, otherwise nothing will happen.
+* **ParameterType** (optional) The type of parameter that underlaying method use. the binding will use this type to find the right overload of the method that accept parameter of that type (or assignable from), however id it did not find it will search for an overload that takes parameter of type `Object`, and if it did not find one it will through an exception. If you did not specify the parameter type, the binding will use `Object` as parameter type. This part is ignored if **MethodName** points to a command property, Because ICommand has only one version of `Execute` and `CanExecute` methods which takes parameter of type `object`.
 * **ParameterPath** (optional) The object that will be passed to the underlaying method as parameter. If you did not specify, the binding will use an overload of the method that takes no parameters, and if could not find it, it will through an exception. However, this path follow the syntax of what we called _**Object Path**_ and it will be explained later in this page.
 
 # Object Path:
