@@ -7,7 +7,7 @@ Please remember:
 * Multiple events definitions are separated by `,`.
 
 ***
-1. Simple event binding to a method that has no parameters:
+1. Simple default event binding to a method that has no parameters:
 ```XAML
 <Button tools.Events.Bindings="Cancel"/>
 ```
@@ -22,7 +22,7 @@ Private void Button_Click(object sender, EventArgs e)
 }
 ```
 ***
-2. 
+2. Binding an event to a method that takes single parameter and pass the `Text` property of the control to the method:
 ```XAML
 <TextBox tools.Events.Bindings="LostFocus=ValidateName(!this.Text)"/>
 ```
@@ -38,7 +38,7 @@ Private void TextBox_LostFocus(object sender, EventArgs e)
 }
 ```
 ***
-3.
+3. Binding to method in a data context in another control:
 ```XAML
 <TextBox tools.Events.Bindings="LostFocus=$root.DataContext.ValidateName(!this.Text),GotFocus=!root.DataContext.Clear(@sender)"/>
 ```
@@ -56,3 +56,21 @@ Private void TextBox_GotFocus(object sender, EventArgs e)
     (root.DataContext as ViewModel).Clear(sender);
 }
 ```
+***
+4. Binding an event to a command and pass the `Text` property of the control to the `Execute' method:
+```XAML
+<TextBox tools.Events.Bindings="LostFocus=ValidateNameCommand(!this.Text)"/>
+```
+Or:
+```XAML
+<TextBox tools.Events.Bindings="LostFocus=ValidateNameCommand(@this.Text)"/>
+```
+```C#
+Private void TextBox_LostFocus(object sender, EventArgs e)
+{
+    var textBox = sender as TextBox;
+    var command = (textBox.DataContext as ViewModel).ValidateNameCommand as ICommand;
+    if (command.CanExecute(textBox.Text)) command.Execute(textBox.Text);
+}
+```
+***
