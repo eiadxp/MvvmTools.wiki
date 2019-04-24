@@ -63,6 +63,14 @@ Both method source object and parameter use what we call 'Object Path' which cou
 <!-- When click is raised, this will call the method UpdateName in the data context of UI element named 'root',
 and passes the text property of UI element named 'txtName' as parameter. -->
 ```
+However, starting from version 1.2.0 you can safely delete the DataContext property after element name, because if it did not find the property or method in the element it will search the underlaying data context object for that member, and by that we can simplify the previous example to be like this:
+```XAML
+<Button tools:Events.Bindings="$root.UpdateName($txtName.Text)"/>
+<!-- When click is raised, this will call the method UpdateName in the data context of UI element named 'root',
+and passes the text property of UI element named 'txtName' as parameter. -->
+```
+Just be careful if you data context and element object has the same member name, in this case if you try to access this member you will get it from the element not the data context.
+
 3. **UI resource:** Starts with `#`followed by resource key. You can also use properties in same way of your code like:
 ```XAML
 <Button tools:Events.Bindings="#PersonsList.SelectedPerson.Delete"/>
