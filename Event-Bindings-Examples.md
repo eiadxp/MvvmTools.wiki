@@ -42,6 +42,11 @@ Private void TextBox_LostFocus(object sender, EventArgs e)
 ```XAML
 <TextBox tools.Events.Bindings="LostFocus=$root.DataContext.ValidateName(!this.Text),GotFocus=!root.DataContext.Clear(@sender)"/>
 ```
+Starting by v1.2.0 you can delete DataContext part of the path and just write:
+```XAML
+<TextBox tools.Events.Bindings="LostFocus=$root.ValidateName(!this.Text),GotFocus=!root.DataContext.Clear(@sender)"/>
+```
+Both syntax can be translated to the following C# code:
 ```C#
 Private void TextBox_LostFocus(object sender, EventArgs e)
 {
