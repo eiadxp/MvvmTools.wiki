@@ -1,3 +1,6 @@
+**Note:**
+Starting from v1.3.0 you can add '?' symbole at the begining of your binding text to enable design time check of your syntax.
+
 When you want to create a binding between an event and a method call, you use a syntax like this:
 ```XAML
 <Button tools:Events.Bindings="Accept"/>
@@ -42,8 +45,9 @@ You can also bind multiple events by separating their text with `,` like:
 
 However, the general syntax of event to method binding is:
 ```XAML
-<Button tools:Events.Bindings="[event=][methodSourcePath.]methodName[([parameterType] parameterPath)]"/>
+<Button tools:Events.Bindings="[?][event=][methodSourcePath.]methodName[([parameterType] parameterPath)]"/>
 ```
+* **?:** (optional, starting from v1.3.0) If you started you event binding text with symbol `?` the designer will check that validity of your text at design time and show you any possible errors. However, you need to set the data context at design time (or use [Design-Time Data-Preview](https://github.com/eiadxp/MvvmTools/wiki/Design-time-data-preview) feature).
 * **event:** (optional) The event that will be used to call underlaying method. if you did not specify the event, the binding will search for the default event using attribute `DefaultEvent` on the object which to used the attached property on (Button in our example of syntax).
 * **methodSourcePath:** (optional) The object that contains the underlaying method. If you did not specify, the binding will use the data context (binding context in Xamarin Forms) of the object which to used the attached property on (Button in our example of syntax). However, this path follow the syntax of what we called _**Object Path**_ and it will be explained later in this page.
 * **MethodName:** (required) The name of the method to be called. This is the only required part of the syntax!! This also can be a name to property of commands (implement ICommand interface), in this case, the `CanExecute` method will be called first, and if it returned `true`, the method `Execute` will be called, otherwise nothing will happen.
