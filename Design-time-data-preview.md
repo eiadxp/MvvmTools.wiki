@@ -14,6 +14,7 @@ You only need to set you design time context to our `DesignInstance` and specify
 d:DataContext="{tools:DesignInstance Type=vm:ViewModel}"
 ```
 You can also set the properties: `Depth`, `ItemsCount` and `IsCreateList` to get more control on data preview.
+![](https://github.com/eiadxp/MvvmTools/blob/master/images/Data%20preview%20WPF.png)
 # Xamarin Form:
 Here we do not have design time data context (yet!!), but you can set you binding context directly to our `DesignInstance`:
 ```XAML
@@ -25,3 +26,4 @@ At design time the binding context will be set to a data preview version of `Vie
 * **TypeCreate:** It will create an instance of your type (view model) and set it to the binding context.
 
 You can also set the properties: `Depth`, `ItemsCount` and `IsCreateList` to get more control on data preview.
+![](https://github.com/eiadxp/MvvmTools/blob/master/images/Data%20preview%20xforms.png)
